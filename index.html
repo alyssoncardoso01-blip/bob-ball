@@ -3051,7 +3051,7 @@ function makeSeaStar(hex){const g=new T.Group(),rig=new T.Group();g.add(rig);
   const mouth=new T.Mesh(new T.TorusGeometry(.09,.025,6,12,Math.PI),new T.MeshBasicMaterial({color:0x5a1a10}));mouth.position.set(0,-.16,.25);rig.add(mouth);
   rig.position.y=.82;return {g,rig};}
 function makeGoldfish(){const g=new T.Group(),rig=new T.Group();g.add(rig);
-  const gold=new T.MeshToonMaterial({color:0xffc93c,emissive:0xff9a00,emissiveIntensity:.35}),goldD=new T.MeshToonMaterial({color:0xffa31a,emissive:0xff7a00,emissiveIntensity:.3});
+  const gold=new T.MeshToonMaterial({color:0xffb81f,emissive:0xff8a00,emissiveIntensity:.12}),goldD=new T.MeshToonMaterial({color:0xff9a1a,emissive:0xff6a00,emissiveIntensity:.1});
   const body=new T.Mesh(new T.SphereGeometry(.6,24,16),gold);body.scale.set(.75,.95,1);rig.add(body);
   const tailPv=new T.Group();tailPv.position.z=-.5;rig.add(tailPv);
   [-1,1].forEach(s=>{const t=new T.Mesh(new T.SphereGeometry(.5,14,10),goldD);t.scale.set(.12,.55,1);t.position.set(0,s*.3,-.45);t.rotation.x=s*.55;tailPv.add(t);});
@@ -3066,7 +3066,7 @@ function makeGoldfish(){const g=new T.Group(),rig=new T.Group();g.add(rig);
   const band=new T.Mesh(new T.CylinderGeometry(.2,.22,.1,14,1,true),cM);crown.add(band);
   for(let k=0;k<5;k++){const a=k/5*Math.PI*2;const sp=new T.Mesh(new T.ConeGeometry(.05,.16,5),cM);sp.position.set(Math.cos(a)*.2,.12,Math.sin(a)*.2);crown.add(sp);}
   const gem=new T.Mesh(new T.OctahedronGeometry(.06),new T.MeshBasicMaterial({color:0xff4d6d}));gem.position.set(0,.02,.22);crown.add(gem);
-  const glow=new T.Sprite(additiveMat(0xffd86b));glow.scale.setScalar(3.2);g.add(glow);
+  const glow=new T.Sprite(additiveMat(0xffb43a));glow.scale.setScalar(2.2);g.add(glow);
   return {g,rig,tailPv,glow,gold};}
 
 function setupPhase6(){
@@ -3117,7 +3117,7 @@ function setupPhase6(){
   for(let i=0;i<34;i++){const side=i%2?1:-1;const x=side*rand(12,20),z=rand(-60,48);
     const k=i%4;if(k===0)branchCoral(x,z,pick(coralCols),rand(.9,1.5));else if(k===1)brainCoral(x,z,pick(coralCols));else if(k===2)anemones.push(anemone(x,z,pick(coralCols)));else rock(x,z,rand(.8,1.8));}
   for(let i=0;i<10;i++){branchCoral(rand(-11,11),rand(-30,44),pick(coralCols),rand(.6,.9));}
-  for(let i=0;i<46;i++){const side=i%3===0?(Math.random()<.5?-1:1)*rand(2,11):(i%2?1:-1)*rand(11,19);seaweed(side,rand(-58,48),rand(2.2,5.5));}
+  for(let i=0;i<46;i++){const inner=i%3===0;const side=(i%2?1:-1)*(inner?rand(8,11):rand(12,19));seaweed(side,rand(-58,48),inner?rand(1.6,2.8):rand(2.2,5.5));}
   for(let i=0;i<10;i++)rock(rand(-12,12),rand(-30,40),rand(.4,.8));
   // estrelinhas e conchas decorativas no chão
   const shellM=[toon(0xffe1ec),toon(0xfff1c9),toon(0xffd0b0)];
@@ -3147,7 +3147,7 @@ function setupPhase6(){
   const lidPv=new T.Group();lidPv.position.set(0,1,-2.1);clam.add(lidPv);
   const topS=new T.Mesh(new T.SphereGeometry(2.2,28,12,0,Math.PI*2,0,Math.PI/2),new T.MeshToonMaterial({map:shellTex,side:T.DoubleSide}));topS.scale.y=.5;topS.position.z=2.1;topS.castShadow=true;lidPv.add(topS);
   const pearl=new T.Mesh(new T.SphereGeometry(.35,18,12),new T.MeshPhongMaterial({color:0xffffff,shininess:120,specular:0xffffff}));pearl.position.set(1,1.3,.6);clam.add(pearl);
-  const clamGlow=new T.Sprite(additiveMat(0xffd86b));clamGlow.scale.setScalar(6);clamGlow.position.y=1.6;clamGlow.visible=false;clam.add(clamGlow);
+  const clamGlow=new T.Sprite(additiveMat(0xffd86b));clamGlow.scale.setScalar(4);clamGlow.position.y=1.6;clamGlow.visible=false;clam.add(clamGlow);
   const clamRing=new T.Mesh(new T.RingGeometry(2.8,3.2,40),new T.MeshBasicMaterial({color:0xffd86b,transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}));clamRing.rotation.x=-Math.PI/2;clamRing.position.set(CL.x,.07,CL.z);clamRing.visible=false;scene.add(clamRing);
   const gf=makeGoldfish();gf.g.position.set(CL.x,1.5,CL.z);gf.g.scale.setScalar(.01);gf.g.visible=false;scene.add(gf.g);
 
@@ -3353,8 +3353,8 @@ function setupPhase6(){
       caTex.offset.set(Math.sin(time*.13)*.5,time*.02);
       if(deep){const tgt=(!muted&&!paused)?.045+.02*Math.sin(time*.4):0;deep.g.gain.value+=(tgt-deep.g.gain.value)*Math.min(1,dt*3);}
       // concha e peixe dourado
-      if(S.clear&&!S.cut){clamGlow.scale.setScalar(6+Math.sin(time*4)*.6);clamRing.scale.setScalar(1+Math.sin(time*5)*.06);lidPv.rotation.x=-.12-Math.abs(Math.sin(time*1.6))*.12;}
-      if(playing&&!S.cut&&Math.hypot(Bp.pos.x-CL.x,Bp.pos.z-CL.z)<4&&S.clear){S.cut='clam';S.cutT=0;S.ev={};Bp.vel.set(0,0);Bp.knock.set(0,0);clamRing.visible=false;
+      if(S.clear&&!S.cut){clamGlow.scale.setScalar(4+Math.sin(time*4)*.4);clamRing.scale.setScalar(1+Math.sin(time*5)*.06);lidPv.rotation.x=-.12-Math.abs(Math.sin(time*1.6))*.12;}
+      if(playing&&!S.cut&&Math.hypot(Bp.pos.x-CL.x,Bp.pos.z-CL.z)<4.6&&S.clear){S.cut='clam';S.cutT=0;S.ev={};Bp.vel.set(0,0);Bp.knock.set(0,0);clamRing.visible=false;clamGlow.visible=false;
         Bp.facing=Math.atan2(CL.x-Bp.pos.x,CL.z-Bp.pos.z);bob.rotation.set(0,Bp.facing,0);}
       if(S.cut==='clam'){S.cutT+=dt;const t=S.cutT,e=S.ev;
         Bp.pos.y+=(1.2-Bp.pos.y)*Math.min(1,dt*2);bp.rig.rotation.x*=Math.max(0,1-dt*4);bp.legs.forEach((l,i)=>l.rotation.x=Math.sin(time*6+i*Math.PI)*.3);
@@ -3362,7 +3362,7 @@ function setupPhase6(){
         if(t<1.2){lidPv.rotation.x=-.24-t/1.2*1.25;if(!e.creak){e.creak=1;sfx.creak();}}
         if(t>=1.2&&!e.show){e.show=1;gf.g.visible=true;burst(V(CL.x,2,CL.z),[0xffd86b,0xffffff,0xffc93c,0xff9fcf],34,6,.9);sfx.collect();
           say('Uau! Um peixe dourado!','Uau! Um peixe dourado!','oh');}
-        if(e.show){const k=Math.min(1,(t-1.2)/1.2);gf.g.scale.setScalar(Math.max(.01,k*1.3));gf.tailPv.rotation.y=Math.sin(time*9)*.5;gf.glow.scale.setScalar(3.2+Math.sin(time*5)*.5);
+        if(e.show){const k=Math.min(1,(t-1.2)/1.2);gf.g.scale.setScalar(Math.max(.01,k*1.3));gf.tailPv.rotation.y=Math.sin(time*9)*.5;gf.glow.scale.setScalar(2.2+Math.sin(time*5)*.3);
           if(t<3.2){gf.g.position.set(CL.x,1.5+k*2.3,CL.z);gf.g.rotation.y=Math.atan2(Bp.pos.x-CL.x,Bp.pos.z-CL.z);}
           else{const a=(t-3.2)*1.7;tmpW.set(Bp.pos.x+Math.cos(a)*2.4,Bp.pos.y+2+Math.sin(a*2)*.4,Bp.pos.z+Math.sin(a)*2.4);gf.g.position.lerp(tmpW,Math.min(1,dt*3));gf.g.rotation.y=-a;
             Bp.facing=angLerp(Bp.facing,Math.atan2(gf.g.position.x-Bp.pos.x,gf.g.position.z-Bp.pos.z),Math.min(1,dt*4));bob.rotation.set(0,Bp.facing,0);
